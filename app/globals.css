@@ -1,0 +1,437 @@
+/* ─── Google Fonts ─── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════
+   ROBERT M. CAIN — LUXURY DESIGN SYSTEM
+   Premium dark mode with gold/champagne accents
+   Performance-optimized for 60fps
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Tailwind v4 Theme Tokens ─── */
+@theme inline {
+  --color-midnight: #0A0A0A;
+  --color-midnight-light: #111111;
+  --color-midnight-lighter: #1A1A1A;
+  --color-surface: #141414;
+  --color-surface-hover: #1E1E1E;
+  --color-champagne: #C99B6A;
+  --color-champagne-light: #D4AF37;
+  --color-champagne-dark: #A67C52;
+  --color-champagne-muted: rgba(201, 155, 106, 0.15);
+  --color-cream: #F9F9F6;
+  --color-cream-muted: #E8E8E3;
+  --color-muted: #8A8A8A;
+  --color-muted-dark: #5A5A5A;
+  --color-divider: rgba(201, 155, 106, 0.2);
+
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', 'Georgia', serif;
+  --font-sans: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Playfair Display', serif;
+
+  --spacing-section: 10rem;
+  --spacing-section-sm: 6rem;
+
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --animate-fade-up: fade-up 0.8s var(--ease-luxury) forwards;
+  --animate-fade-in: fade-in 1s var(--ease-luxury) forwards;
+  --animate-shimmer: shimmer 2s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -20px, 0); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+
+  @keyframes scroll-hint {
+    0% { transform: translate3d(0, 0, 0); opacity: 1; }
+    50% { transform: translate3d(0, 12px, 0); opacity: 0.3; }
+    100% { transform: translate3d(0, 0, 0); opacity: 1; }
+  }
+}
+
+/* ─── Base ─── */
+:root {
+  --background: #0A0A0A;
+  --foreground: #F9F9F6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+html {
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-midnight);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ─── GPU-Accelerated Images ─── */
+img {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* ─── Lenis Smooth Scroll ─── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+
+
+/* ═══════════════════════════════════════════════════════
+   HERO ORB ANIMATIONS — Lightweight ambient glow
+   All composited on GPU via transform + opacity only
+   ═══════════════════════════════════════════════════════ */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  contain: strict;
+}
+
+.hero-orb-primary {
+  top: 30%;
+  left: 45%;
+  width: 50vmin;
+  height: 50vmin;
+  background: radial-gradient(circle, rgba(201, 155, 106, 0.2) 0%, rgba(201, 155, 106, 0.03) 50%, transparent 70%);
+  animation: hero-drift-1 12s ease-in-out infinite, pulse-glow 6s ease-in-out infinite;
+}
+
+.hero-orb-secondary {
+  top: 40%;
+  left: 35%;
+  width: 60vmin;
+  height: 60vmin;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 60%);
+  animation: hero-drift-2 16s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.hero-orb-tertiary {
+  top: 25%;
+  right: 25%;
+  width: 30vmin;
+  height: 30vmin;
+  background: radial-gradient(circle, rgba(201, 155, 106, 0.12) 0%, transparent 60%);
+  animation: hero-drift-3 10s ease-in-out infinite;
+  opacity: 0.5;
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes hero-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(30px, -40px, 0); }
+  66% { transform: translate3d(-20px, 20px, 0); }
+}
+
+@keyframes hero-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-40px, -30px, 0); }
+}
+
+@keyframes hero-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(20px, -25px, 0) scale(1.1); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAVBAR — CSS-only transitions
+   ═══════════════════════════════════════════════════════ */
+.nav-transparent {
+  background-color: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+}
+
+.nav-scrolled {
+  background-color: rgb(10, 10, 10);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border-bottom: 1px solid rgba(201, 155, 106, 0.12);
+}
+
+/* ─── Fluid Typography ─── */
+h1, .h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--color-cream);
+}
+
+h2, .h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-cream);
+}
+
+h3, .h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-cream);
+}
+
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+p, .body-text {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.1vw, 1.125rem);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--color-cream-muted);
+  max-width: 65ch;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background-color: var(--color-champagne);
+  color: var(--color-midnight);
+}
+
+::-moz-selection {
+  background-color: var(--color-champagne);
+  color: var(--color-midnight);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-midnight); }
+::-webkit-scrollbar-thumb { background: var(--color-champagne-dark); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-champagne); }
+
+/* ─── Utilities ─── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-champagne-light), var(--color-champagne), var(--color-champagne-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient-gold {
+  border-image: linear-gradient(135deg, var(--color-champagne-light), var(--color-champagne-dark)) 1;
+}
+
+.glass {
+  background: rgba(20, 20, 20, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 155, 106, 0.1);
+}
+
+.glass-heavy {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(201, 155, 106, 0.08);
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--color-midnight-lighter) 25%, var(--color-surface) 50%, var(--color-midnight-lighter) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.image-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(10, 10, 10, 0.3) 50%, rgba(10, 10, 10, 0.8) 100%);
+  pointer-events: none;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-champagne-dark), transparent);
+  margin: 4rem 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--ease-smooth);
+}
+
+/* ─── Forms ─── */
+input, textarea, select {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-cream);
+  background: var(--color-surface);
+  border: 1px solid var(--color-muted-dark);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  outline: none;
+  transition: border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--color-champagne);
+  box-shadow: 0 0 0 3px var(--color-champagne-muted);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--color-muted);
+  font-weight: 300;
+}
+
+/* ─── Layout ─── */
+.luxury-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem);
+}
+
+.section-padding {
+  padding-top: clamp(6rem, 12vw, 10rem);
+  padding-bottom: clamp(6rem, 12vw, 10rem);
+}
+
+/* ─── Z-index management ─── */
+nav[style] {
+  isolation: isolate;
+}
+
+#spline-hero-container,
+#spline-hero-container > div {
+  z-index: 1 !important;
+}
+
+/* Ensure all sections have opaque backgrounds so content
+   doesn't bleed into the fixed navbar on scroll */
+section, footer {
+  position: relative;
+  z-index: 1;
+  background-color: var(--color-midnight);
+}
+
+footer {
+  background-color: #070707 !important;
+}
+
+/* GSAP ScrollTrigger pinned sections — must stay below nav (z:9999) */
+.pin-spacer,
+.pin-spacer > section,
+[style*="position: fixed"] section {
+  z-index: 2 !important;
+}
+
+/* Ensure the testimonial marquee doesn't escape its section bounds */
+.will-change-transform {
+  isolation: isolate;
+}
+
+/* Custom cursor dot */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-champagne);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out, opacity 0.3s ease;
+  mix-blend-mode: difference;
+  opacity: 0;
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
